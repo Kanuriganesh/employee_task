@@ -86,7 +86,10 @@ app.get("/employees/:id", async (req, res) => {
             where 
             id =?
          `
-    const dbResponse = await db.get(gettingTheSpecificEmp, id)
+    const dbResponse = await db.get(gettingTheSpecificEmp, [id])  
+    if(dbResponse.length === 0 || !employee){
+        return res.status(404).send({ message: "Employee not found", status: false });
+    }
     res.send({ msg: dbResponse, status: true })
   }
   catch (err) {
